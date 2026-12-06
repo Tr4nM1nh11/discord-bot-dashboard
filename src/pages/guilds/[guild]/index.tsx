@@ -1,10 +1,25 @@
-import { Center, Flex, Heading, SimpleGrid, Text, Button, Icon } from '@chakra-ui/react';
+import {
+  Center,
+  Flex,
+  Heading,
+  SimpleGrid,
+  Text,
+  Button,
+  Icon,
+  Box,
+  Card,
+  CardBody,
+  Stat,
+  StatLabel,
+  StatNumber,
+  StatHelpText,
+} from '@chakra-ui/react';
 import { LoadingPanel } from '@/components/panel/LoadingPanel';
 import { QueryStatus } from '@/components/panel/QueryPanel';
 import { config } from '@/config/common';
 import { guild as view } from '@/config/translations/guild';
 import { BsMailbox } from 'react-icons/bs';
-import { FaRobot } from 'react-icons/fa';
+import { FaRobot, FaUsers, FaComments, FaTerminal } from 'react-icons/fa';
 import { useGuildInfoQuery } from '@/api/hooks';
 import { useRouter } from 'next/router';
 import { getFeatures } from '@/utils/common';
@@ -33,10 +48,99 @@ const GuildPage: NextPageWithLayout = () => {
 function GuildPanel({ guild: id, info }: { guild: string; info: CustomGuildInfo }) {
   const t = view.useTranslations();
 
+  // Đọc dữ liệu động từ API (nếu chưa có thì mặc định bằng 0)
+  const analytics = (info as any).analytics || {};
+  const memberCount = (info as any).memberCount ?? (info as any).members ?? 0;
+  const messages24h = analytics.messages ?? 0;
+  const commands24h = analytics.commands ?? 0;
+  const totalCommands = analytics.totalCommands ?? 0;
+
   return (
-    <Flex direction="column" gap={5}>
+    <Flex direction="column" gap={6}>
       <Banner />
-      <Flex direction="column" gap={5} mt={3}>
+
+      {/* 1. Bảng số liệu thống kê Server */}
+      <Box>
+        <Heading size="md" mb={4}>
+          📊 Server Analytics
+        </Heading>
+        <SimpleGrid columns={{ base: 1, sm: 2, '2xl': 4 }} gap={4}>
+          {/* Members Count */}
+          <Card variant="primary" bg="CardBackground" rounded="2xl">
+            <CardBody>
+              <Stat>
+                <Flex align="center" justify="space-between" mb={2}>
+                  <StatLabel color="TextSecondary" fontWeight="bold">
+                    Total Members
+                  </StatLabel>
+                  <Icon as={FaUsers} w={5} h={5} color="purple.400" />
+                </Flex>
+                <StatNumber fontSize="2xl">{memberCount}</StatNumber>
+                <StatHelpText mb={0} color="TextSecondary" fontSize="xs">
+                  Live Discord members
+                </StatHelpText>
+              </Stat>
+            </CardBody>
+          </Card>
+
+          {/* Messages (24h) */}
+          <Card variant="primary" bg="CardBackground" rounded="2xl">
+            <CardBody>
+              <Stat>
+                <Flex align="center" justify="space-between" mb={2}>
+                  <StatLabel color="TextSecondary" fontWeight="bold">
+                    Messages (24h)
+                  </StatLabel>
+                  <Icon as={FaComments} w={5} h={5} color="blue.400" />
+                </Flex>
+                <StatNumber fontSize="2xl">{messages24h.toLocaleString()}</StatNumber>
+                <StatHelpText mb={0} color="TextSecondary" fontSize="xs">
+                  Recorded in 24 hours
+                </StatHelpText>
+              </Stat>
+            </CardBody>
+          </Card>
+
+          {/* Commands (24h) */}
+          <Card variant="primary" bg="CardBackground" rounded="2xl">
+            <CardBody>
+              <Stat>
+                <Flex align="center" justify="space-between" mb={2}>
+                  <StatLabel color="TextSecondary" fontWeight="bold">
+                    Commands (24h)
+                  </StatLabel>
+                  <Icon as={FaTerminal} w={5} h={5} color="green.400" />
+                </Flex>
+                <StatNumber fontSize="2xl">{commands24h.toLocaleString()}</StatNumber>
+                <StatHelpText mb={0} color="TextSecondary" fontSize="xs">
+                  Executed recently
+                </StatHelpText>
+              </Stat>
+            </CardBody>
+          </Card>
+
+          {/* Commands All-Time */}
+          <Card variant="primary" bg="CardBackground" rounded="2xl">
+            <CardBody>
+              <Stat>
+                <Flex align="center" justify="space-between" mb={2}>
+                  <StatLabel color="TextSecondary" fontWeight="bold">
+                    Commands (All Time)
+                  </StatLabel>
+                  <Icon as={FaRobot} w={5} h={5} color="orange.400" />
+                </Flex>
+                <StatNumber fontSize="2xl">{totalCommands.toLocaleString()}</StatNumber>
+                <StatHelpText mb={0} color="TextSecondary" fontSize="xs">
+                  Total usages recorded
+                </StatHelpText>
+              </Stat>
+            </CardBody>
+          </Card>
+        </SimpleGrid>
+      </Box>
+
+      {/* 2. Danh sách tính năng (Features Grid) */}
+      <Flex direction="column" gap={4}>
         <Heading size="md">{t.features}</Heading>
         <SimpleGrid columns={{ base: 1, md: 2, '2xl': 3 }} gap={3}>
           {getFeatures().map((feature) => (
@@ -44,7 +148,7 @@ function GuildPanel({ guild: id, info }: { guild: string; info: CustomGuildInfo 
               key={feature.id}
               guild={id}
               feature={feature}
-              enabled={info.enabledFeatures.includes(feature.id)}
+              enabled={info.enabledFeatures?.includes(feature.id) ?? false}
             />
           ))}
         </SimpleGrid>

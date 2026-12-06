@@ -2,7 +2,12 @@ import { deepmerge } from 'deepmerge-ts';
 import { AccessToken } from '@/utils/auth/server';
 import { Options } from './core';
 
-const bot_api_endpoint = process.env.NEXT_PUBLIC_API_ENDPOINT ?? 'http://localhost:8080';
+// Ưu tiên đọc biến môi trường hoặc cấu hình URL của Render
+const bot_api_endpoint = 
+  process.env.NEXT_PUBLIC_API_URL || 
+  process.env.NEXT_PUBLIC_API_ENDPOINT || 
+  'https://discordbotpy-1.onrender.com';
+
 const discord_api_endpoint = 'https://discord.com/api/v9';
 
 export function botRequest<T extends Options>(session: AccessToken, options: T): T {

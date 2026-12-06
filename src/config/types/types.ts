@@ -12,6 +12,10 @@ export type AppConfig = {
    */
   icon?: (props: any) => ReactElement;
   /**
+   * API base URL for fetching guild info/backend
+   */
+  apiUrl?: string;
+  /**
    * Guild settings
    */
   guild: GuildConfig;
