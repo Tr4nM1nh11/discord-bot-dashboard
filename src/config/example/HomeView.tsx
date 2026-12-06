@@ -20,7 +20,7 @@ import { BsMusicNoteBeamed } from 'react-icons/bs';
 import { IoOpen, IoPricetag } from 'react-icons/io5';
 import { FaRobot } from 'react-icons/fa';
 import { MdVoiceChat } from 'react-icons/md';
-import { GuildSelect } from '@/pages/user/home';
+import { GuildSelect } from '@/pages/user/servers';
 
 export default function HomeView() {
   const t = dashboard.useTranslations();
