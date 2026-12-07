@@ -6,6 +6,7 @@ import {
   Flex,
   Heading,
   HStack,
+  Icon,
   IconButton,
   Spacer,
   Stack,
@@ -44,8 +45,17 @@ export function SidebarContent() {
 
   return (
     <>
-      <VStack align="center" py="2rem" m={3} bg="Brand" rounded="xl">
-        <Heading size="lg" fontWeight={600} color="white">
+      <VStack
+        align="center"
+        spacing={2}
+        py="1.5rem"
+        m={3}
+        rounded="xl"
+        bgGradient="linear(to-br, #5865F2, #7B3FE4)"
+        shadow="0 8px 24px rgba(88, 101, 242, 0.35)"
+      >
+        <Icon as={config.icon} w={8} h={8} color="white" />
+        <Heading size="lg" fontWeight={700} color="white">
           {config.name}
         </Heading>
       </VStack>

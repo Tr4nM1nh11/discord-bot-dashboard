@@ -39,8 +39,16 @@ export const cardStyles = defineMultiStyleConfig({
     primary: definePartsStyle({
       container: {
         rounded: '2xl',
+        border: '1px solid',
+        borderColor: 'transparent',
+        transition: 'all 0.2s ease',
         _light: {
           boxShadow: '14px 17px 30px 4px rgb(112 144 176 / 10%)',
+        },
+        _dark: {
+          '--custom-card-bg': 'rgba(255, 255, 255, 0.04)',
+          borderColor: 'whiteAlpha.100',
+          backdropFilter: 'blur(12px)',
         },
       },
     }),
