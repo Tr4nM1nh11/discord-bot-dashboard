@@ -1,28 +1,16 @@
-import {
-  Heading,
-  Button,
-  Card,
-  CardBody,
-  Flex,
-  SimpleGrid,
-  Text,
-  Box,
-  Stack,
-  Icon,
-  HStack,
-  Badge,
-} from '@chakra-ui/react';
+import { Box, Button, Flex, Heading, HStack, Icon, Stack, Text } from '@chakra-ui/react';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { FiArrowUpRight } from 'react-icons/fi';
 import { config } from '@/config/common';
 import { NextPageWithLayout } from '@/pages/_app';
 import AppLayout from '@/components/layout/app';
-import { useGuilds } from '@/api/hooks';
-import { FaMusic, FaShieldAlt, FaChartLine, FaServer, FaPlug, FaPlus } from 'react-icons/fa';
+
+const API_URL = config.apiUrl ?? 'https://discordbotpy-1.onrender.com';
 
 type BotStatus = 'loading' | 'online' | 'offline';
 
-// Kiểm tra API bot (Render) có phản hồi hay không
+// Kiểm tra API bot có phản hồi không
 function useBotStatus(): BotStatus {
   const [status, setStatus] = useState<BotStatus>('loading');
 
@@ -30,10 +18,7 @@ function useBotStatus(): BotStatus {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 60000);
 
-    fetch(config.apiUrl ?? 'https://discordbotpy-1.onrender.com', {
-      mode: 'no-cors',
-      signal: controller.signal,
-    })
+    fetch(API_URL, { mode: 'no-cors', signal: controller.signal })
       .then(() => setStatus('online'))
       .catch(() => setStatus('offline'))
       .finally(() => clearTimeout(timer));
@@ -47,158 +32,150 @@ function useBotStatus(): BotStatus {
   return status;
 }
 
-const statusInfo: Record<BotStatus, { label: string; color: string }> = {
-  loading: { label: 'Checking...', color: 'yellow' },
-  online: { label: 'Online', color: 'green' },
-  offline: { label: 'Offline', color: 'red' },
+// Lấy số server / thành viên từ API bot (đường dẫn /stats). Nếu API chưa có thì tự ẩn.
+function useBotStats() {
+  const [stats, setStats] = useState<{ servers: number; members: number } | null>(null);
+
+  useEffect(() => {
+    fetch(`${API_URL}/stats`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d && typeof d.servers === 'number' && typeof d.members === 'number') setStats(d);
+      })
+      .catch(() => undefined);
+  }, []);
+
+  return stats;
+}
+
+function Stat({ value, label }: { value: string; label: string }) {
+  return (
+    <Box>
+      <Text fontSize={{ base: '4xl', md: '5xl' }} fontWeight="800" lineHeight="1.1">
+        {value}
+      </Text>
+      <Text color="TextSecondary" fontWeight="600" fontSize="lg">
+        {label}
+      </Text>
+    </Box>
+  );
+}
+
+const statusText: Record<BotStatus, string> = {
+  loading: '...',
+  online: 'Online',
+  offline: 'Offline',
 };
-
-function StatCard(props: { icon: any; title: string; children: React.ReactNode }) {
-  return (
-    <Card variant="primary" p={2}>
-      <CardBody as={HStack} spacing={4}>
-        <Flex
-          align="center"
-          justify="center"
-          w={12}
-          h={12}
-          rounded="xl"
-          bg="whiteAlpha.100"
-          flexShrink={0}
-        >
-          <Icon as={props.icon} w={5} h={5} color="brand.400" />
-        </Flex>
-        <Box>
-          <Text color="TextSecondary" fontSize="sm">
-            {props.title}
-          </Text>
-          {props.children}
-        </Box>
-      </CardBody>
-    </Card>
-  );
-}
-
-function FeatureCard(props: { icon: any; color: string; title: string; text: string }) {
-  return (
-    <Card
-      variant="primary"
-      p={2}
-      _hover={{ transform: 'translateY(-4px)', borderColor: 'brand.400' }}
-    >
-      <CardBody as={Stack} spacing={3}>
-        <Icon as={props.icon} w={8} h={8} color={props.color} />
-        <Heading size="sm">{props.title}</Heading>
-        <Text color="TextSecondary" fontSize="sm">
-          {props.text}
-        </Text>
-      </CardBody>
-    </Card>
-  );
-}
 
 const HomePage: NextPageWithLayout = () => {
   const status = useBotStatus();
-  const guilds = useGuilds();
-  const manageable = guilds.data?.filter((g) => config.guild.filter(g)).length;
-  const info = statusInfo[status];
+  const stats = useBotStats();
 
   return (
-    <Stack spacing={8}>
-      {/* Banner */}
-      <Box
-        position="relative"
-        overflow="hidden"
-        p={{ base: 6, md: 10 }}
-        rounded="2xl"
-        bgGradient="linear(to-br, #5865F2, #7B3FE4, #2B2D6E)"
-        color="white"
-        shadow="0 20px 50px rgba(88, 101, 242, 0.3)"
+    <Stack spacing={14}>
+      <Flex
+        direction={{ base: 'column', lg: 'row' }}
+        align="center"
+        justify="space-between"
+        gap={10}
       >
-        <Box
-          position="absolute"
-          top="-80px"
-          right="-60px"
-          w="260px"
-          h="260px"
-          rounded="full"
-          bg="whiteAlpha.200"
-          filter="blur(60px)"
-        />
-        <Stack position="relative" spacing={4}>
-          <Heading size="xl">Level Up Your Discord With BotM1! 🚀</Heading>
-          <Text fontSize="lg" opacity={0.9} maxW="2xl">
+        <Stack spacing={7} maxW="2xl">
+          <Heading as="h1" fontSize={{ base: '4xl', md: '6xl' }} lineHeight="1.15" fontWeight="800">
+            <Text
+              as="span"
+              display="block"
+              bgGradient="linear(to-r, #C4B5FD, #F472B6)"
+              bgClip="text"
+            >
+              Manage Your Server
+            </Text>
+            <Text as="span" display="block">
+              Smart &amp; Effortless
+            </Text>
+          </Heading>
+
+          <Text fontSize={{ base: 'lg', md: 'xl' }} color="TextSecondary">
             BotM1 is an all-in-one Discord bot designed to automate, entertain, and manage your
             community effortlessly.
           </Text>
-          <Flex gap={3} flexWrap="wrap" pt={2}>
+
+          <Flex gap={4} flexWrap="wrap" pt={2}>
             <Button
               as="a"
               href={config.inviteUrl}
               target="_blank"
-              size="lg"
-              leftIcon={<FaPlus />}
-              bg="white"
-              color="#5865F2"
-              _hover={{ bg: 'gray.100' }}
+              h="60px"
+              px={8}
+              rounded="full"
+              fontSize="lg"
+              bg="#B8C0FF"
+              color="#1B1B3A"
+              boxShadow="0 0 0 4px rgba(255, 255, 255, 0.6)"
+              rightIcon={<FiArrowUpRight />}
+              _hover={{ bg: '#CAD0FF' }}
             >
-              Add BotM1 to Discord
+              Add bot to server
             </Button>
             <Button
               as={Link}
               href="/user/servers"
-              size="lg"
+              h="60px"
+              px={8}
+              rounded="full"
+              fontSize="lg"
               variant="outline"
-              color="white"
-              borderColor="whiteAlpha.600"
-              _hover={{ bg: 'whiteAlpha.200' }}
+              borderWidth="2px"
+              borderColor="brand.400"
             >
-              Open my servers
+              Open servers
             </Button>
           </Flex>
         </Stack>
-      </Box>
 
-      {/* Thống kê nhanh */}
-      <SimpleGrid columns={{ base: 1, md: 2 }} gap={5}>
-        <StatCard icon={FaPlug} title="Bot status">
-          <Badge colorScheme={info.color} fontSize="sm" px={2} rounded="md">
-            {info.label}
-          </Badge>
-        </StatCard>
-        <StatCard icon={FaServer} title="Servers you can manage">
-          <Text fontSize="2xl" fontWeight="700">
-            {manageable ?? '...'}
-          </Text>
-        </StatCard>
-      </SimpleGrid>
+        {/* Khung trang trí bên phải */}
+        <Box
+          display={{ base: 'none', lg: 'block' }}
+          position="relative"
+          w="320px"
+          h="320px"
+          flexShrink={0}
+        >
+          <Box
+            position="absolute"
+            inset={0}
+            rounded="full"
+            bgGradient="linear(to-br, #5865F2, #F472B6)"
+            filter="blur(80px)"
+            opacity={0.5}
+          />
+          <Flex
+            position="relative"
+            w="full"
+            h="full"
+            rounded="40px"
+            transform="rotate(-6deg)"
+            align="center"
+            justify="center"
+            bg="whiteAlpha.100"
+            border="4px solid"
+            borderColor="whiteAlpha.700"
+            backdropFilter="blur(10px)"
+          >
+            <Icon as={config.icon} w="140px" h="140px" color="brand.400" />
+          </Flex>
+        </Box>
+      </Flex>
 
-      {/* Tính năng nổi bật */}
-      <Box>
-        <Heading size="md" mb={4}>
-          ✨ Key Features
-        </Heading>
-        <SimpleGrid columns={{ base: 1, md: 3 }} gap={5}>
-          <FeatureCard
-            icon={FaShieldAlt}
-            color="brand.400"
-            title="Auto Moderation"
-            text="Keep your server safe with automated spam filters, word blacklists, and role management."
-          />
-          <FeatureCard
-            icon={FaMusic}
-            color="purple.400"
-            title="High Quality Music"
-            text="Play seamless music from multiple platforms with custom playlists and audio controls."
-          />
-          <FeatureCard
-            icon={FaChartLine}
-            color="green.400"
-            title="Server Analytics"
-            text="Track member activity, message stats, and server growth in real time."
-          />
-        </SimpleGrid>
-      </Box>
+      {/* Thống kê */}
+      <HStack spacing={{ base: 8, md: 16 }} flexWrap="wrap" align="flex-start">
+        <Stat value={statusText[status]} label="Bot status" />
+        {stats && (
+          <>
+            <Stat value={stats.servers.toLocaleString('en-US')} label="Servers" />
+            <Stat value={stats.members.toLocaleString('en-US')} label="Members" />
+          </>
+        )}
+      </HStack>
     </Stack>
   );
 };

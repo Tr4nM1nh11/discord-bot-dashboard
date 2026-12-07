@@ -7,6 +7,7 @@ import { Sidebar, SidebarResponsive } from './sidebar';
 import { sidebarBreakpoint, navbarBreakpoint } from '@/theme/breakpoints';
 import { ReactNode } from 'react';
 import { DefaultNavbar } from './navbar/default';
+import { TopLayout } from './TopLayout';
 
 export default function AppLayout({
   navbar,
@@ -18,6 +19,9 @@ export default function AppLayout({
   sidebar?: ReactNode;
 }) {
   const query = useSelfUserQuery();
+  
+  // Trang người dùng (Dashboard, Servers, How to Use, Profile): dùng menu trên cùng, không có cột trái
+  if (navbar == null && sidebar == null) return <TopLayout>{children}</TopLayout>;
 
   return (
     <Flex direction="row" h="full">
