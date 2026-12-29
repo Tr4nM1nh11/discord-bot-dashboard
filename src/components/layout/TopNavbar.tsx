@@ -56,16 +56,24 @@ export function TopNavbar() {
         _dark={{ bg: 'rgba(30, 32, 60, 0.85)', borderColor: 'whiteAlpha.200' }}
       >
         <HStack as={Link} href="/user/home" spacing={2} flexShrink={0}>
-          <Flex
-            align="center"
-            justify="center"
-            w={9}
-            h={9}
-            rounded="xl"
-            bgGradient="linear(to-br, #5865F2, #9B4DE8)"
-          >
-            <Icon as={config.icon} w={5} h={5} color="white" />
-          </Flex>
+        <Flex
+          w={9}
+          h={9}
+          rounded="xl"
+          overflow="hidden"
+          align="center"
+          justify="center"
+          bg="#1a1d2e"
+        >
+          <Box
+            as="img"
+            src="/logo-botm1.png"
+            alt="BotM1"
+            w="100%"
+            h="100%"
+            objectFit="cover"
+          />
+        </Flex>
           <Text fontWeight="800" fontSize="lg">
             BotM1
           </Text>
