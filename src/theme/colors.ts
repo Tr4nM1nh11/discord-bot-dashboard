@@ -80,6 +80,6 @@ export const glass = {
   cardLight: 'rgba(255, 255, 255, 0.82)',
   cardDark: 'rgba(17, 35, 61, 0.78)',
   navDark: 'rgba(17, 35, 61, 0.88)',
-  overlayLight: 'rgba(244, 247, 254, 0.78)',
+  overlayLight: 'rgba(244, 247, 254, 0.66)',
   overlayDark: 'rgba(8, 18, 36, 0.66)',
 };

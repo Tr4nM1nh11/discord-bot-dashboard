@@ -5,7 +5,7 @@ import { glass } from '@/theme/colors';
 const BACKGROUND_IMAGE = '/bg-dashboard.jpg';
 
 /** Độ mờ của ảnh: 0 = nét hoàn toàn, số càng lớn càng mờ */
-const BLUR = '3px';
+const BLUR = '2.25px';
 
 /**
  * Ảnh nền mờ + lớp phủ bán trong suốt, cố định theo viewport.
