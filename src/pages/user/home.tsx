@@ -57,7 +57,13 @@ function HomePage({ popups }: Props) {
           lineHeight="1.15"
           fontWeight="800"
         >
-          <Text as="span" display="block" bgGradient="linear(to-r, #5865F2, #C66BE8)" bgClip="text">
+          <Text
+            as="span"
+            display="block"
+            bgGradient="linear(to-r, brand.500, brand.300)"
+            _dark={{ bgGradient: 'linear(to-r, brand.300, brand.200)' }}
+            bgClip="text"
+          >
             Manage smarter.
           </Text>
           <Text as="span" display="block">
@@ -77,10 +83,10 @@ function HomePage({ popups }: Props) {
             size="lg"
             rounded="full"
             leftIcon={<FaPlus />}
-            bg="#5865F2"
+            bg="brand.400"
             color="white"
-            boxShadow="0 10px 30px rgba(88, 101, 242, 0.45)"
-            _hover={{ bg: '#4752C4', transform: 'translateY(-2px)' }}
+            boxShadow="0 10px 30px var(--chakra-colors-brandAlpha-500)"
+            _hover={{ bg: 'brand.500', transform: 'translateY(-2px)' }}
           >
             Add bot to your server
           </Button>

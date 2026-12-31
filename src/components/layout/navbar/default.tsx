@@ -61,7 +61,7 @@ export function DefaultNavbar() {
               bg="brand.100"
               _dark={{
                 color: 'brand.100',
-                bg: '#7551FF33',
+                bg: 'brandAlpha.100',
               }}
             >
               {item.icon}

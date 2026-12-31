@@ -32,7 +32,8 @@ export function HeroStats({ stats }: { stats: BotStats }) {
         fontWeight="700"
         letterSpacing="widest"
         textTransform="uppercase"
-        color="#7C86FF"
+        color="brand.500"
+        _dark={{ color: 'brand.200' }}
       >
         Trusted by Discord communities
       </Text>

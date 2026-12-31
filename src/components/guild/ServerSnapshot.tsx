@@ -87,7 +87,7 @@ export function ServerSnapshot({ id, name, icon, description, memberCount, snaps
           gridRow={{ xl: 'span 2' }}
           overflow="hidden"
         >
-          <Box h="110px" bgGradient="linear(to-r, #2b2f55, #5865F2)" />
+          <Box h="110px" bgGradient="linear(to-r, brand.800, brand.400)" />
           <CardBody px={5} pb={5}>
             <Avatar
               name={name}

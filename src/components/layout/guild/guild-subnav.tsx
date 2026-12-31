@@ -7,17 +7,13 @@ import { IoSettings } from 'react-icons/io5';
 import { iconUrl } from '@/api/discord';
 import { useGuildPreview } from '@/api/hooks';
 import { guild as view } from '@/config/translations/guild';
-import { getFeatures } from '@/utils/common';
 
 /**
  * Thanh điều hướng ngang trong từng server (thay cho sidebar cũ)
  */
 export function GuildSubNav() {
   const router = useRouter();
-  const { guild: guildId, feature: activeId } = router.query as {
-    guild?: string;
-    feature?: string;
-  };
+  const { guild: guildId } = router.query as { guild?: string };
   const { guild } = useGuildPreview(guildId ?? '');
   const t = view.useTranslations();
   const base = `/guilds/${guildId ?? ''}`;
@@ -51,16 +47,6 @@ export function GuildSubNav() {
           >
             {t.bn.settings}
           </Tab>
-          {getFeatures().map((feature) => (
-            <Tab
-              key={feature.id}
-              href={`${base}/features/${feature.id}`}
-              active={activeId === feature.id}
-              icon={feature.icon}
-            >
-              {feature.name}
-            </Tab>
-          ))}
         </Flex>
       )}
     </Box>

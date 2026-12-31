@@ -9,9 +9,7 @@ import { iconUrl } from '@/api/discord';
 import { useGuildInfoQuery, useGuildPreview } from '@/api/hooks';
 import { ServerSnapshot } from '@/components/guild/ServerSnapshot';
 import { useRouter } from 'next/router';
-import { getFeatures } from '@/utils/common';
 import { Banner } from '@/components/GuildBanner';
-import { FeatureItem } from '@/components/feature/FeatureItem';
 import type { CustomGuildInfo } from '@/config/types/custom-types';
 import { NextPageWithLayout } from '@/pages/_app';
 import getGuildLayout from '@/components/layout/guild/get-guild-layout';
@@ -33,7 +31,6 @@ const GuildPage: NextPageWithLayout = () => {
 };
 
 function GuildPanel({ guild: id, info }: { guild: string; info: CustomGuildInfo }) {
-  const t = view.useTranslations();
   const { guild: preview } = useGuildPreview(id);
 
   return (
@@ -49,21 +46,6 @@ function GuildPanel({ guild: id, info }: { guild: string; info: CustomGuildInfo 
         memberCount={info.memberCount}
         snapshot={info.snapshot}
       />
-
-      {/* 2. Danh sách tính năng (Features Grid) */}
-      <Flex direction="column" gap={4}>
-        <Heading size="md">{t.features}</Heading>
-        <SimpleGrid columns={{ base: 1, md: 2, '2xl': 3 }} gap={3}>
-          {getFeatures().map((feature) => (
-            <FeatureItem
-              key={feature.id}
-              guild={id}
-              feature={feature}
-              enabled={info.enabledFeatures?.includes(feature.id) ?? false}
-            />
-          ))}
-        </SimpleGrid>
-      </Flex>
     </Flex>
   );
 }

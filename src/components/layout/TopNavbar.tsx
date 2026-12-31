@@ -19,6 +19,7 @@ import { IoMdMoon, IoMdSunny } from 'react-icons/io';
 import { IoMenuOutline } from 'react-icons/io5';
 import { UserMenu } from '@/components/menu/UserMenu';
 import { config } from '@/config/common';
+import { glass } from '@/theme/colors';
 
 const links = [
   { label: 'Feature', href: '/feature' },
@@ -53,27 +54,20 @@ export function TopNavbar() {
         borderColor="blackAlpha.100"
         boxShadow="0 10px 30px rgba(15, 17, 40, 0.15)"
         backdropFilter="blur(16px)"
-        _dark={{ bg: 'rgba(30, 32, 60, 0.85)', borderColor: 'whiteAlpha.200' }}
+        _dark={{ bg: glass.navDark, borderColor: 'whiteAlpha.200' }}
       >
         <HStack as={Link} href="/user/home" spacing={2} flexShrink={0}>
-        <Flex
-          w={9}
-          h={9}
-          rounded="xl"
-          overflow="hidden"
-          align="center"
-          justify="center"
-          bg="#1a1d2e"
-        >
-          <Box
-            as="img"
-            src="/logo-botm1.png"
-            alt="BotM1"
-            w="100%"
-            h="100%"
-            objectFit="cover"
-          />
-        </Flex>
+          <Flex
+            w={9}
+            h={9}
+            rounded="xl"
+            overflow="hidden"
+            align="center"
+            justify="center"
+            bg="brand.900"
+          >
+            <Box as="img" src="/logo-botm1.png" alt="BotM1" w="100%" h="100%" objectFit="cover" />
+          </Flex>
           <Text fontWeight="800" fontSize="lg">
             BotM1
           </Text>
@@ -109,9 +103,9 @@ export function TopNavbar() {
             size="sm"
             rounded="full"
             leftIcon={<FaPlus />}
-            bg="#5865F2"
+            bg="brand.400"
             color="white"
-            _hover={{ bg: '#4752C4' }}
+            _hover={{ bg: 'brand.500' }}
           >
             Invite bot
           </Button>

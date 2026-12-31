@@ -1,7 +1,11 @@
 import { Box } from '@chakra-ui/react';
+import { glass } from '@/theme/colors';
 
 /** Đổi ảnh nền: thay file trong public/ (hoặc sửa đường dẫn ở đây) */
 const BACKGROUND_IMAGE = '/bg-dashboard.jpg';
+
+/** Độ mờ của ảnh: 0 = nét hoàn toàn, số càng lớn càng mờ */
+const BLUR = '3px';
 
 /**
  * Ảnh nền mờ + lớp phủ bán trong suốt, cố định theo viewport.
@@ -17,14 +21,9 @@ export function AppBackground() {
         bgImage={`url(${BACKGROUND_IMAGE})`}
         bgSize="cover"
         bgPosition="center"
-        filter="blur(10px)"
+        filter={`blur(${BLUR})`}
       />
-      <Box
-        pos="absolute"
-        inset={0}
-        bg="rgba(244, 247, 254, 0.86)"
-        _dark={{ bg: 'rgba(13, 14, 34, 0.8)' }}
-      />
+      <Box pos="absolute" inset={0} bg={glass.overlayLight} _dark={{ bg: glass.overlayDark }} />
     </Box>
   );
 }

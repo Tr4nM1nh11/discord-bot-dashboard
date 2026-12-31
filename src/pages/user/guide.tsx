@@ -36,7 +36,7 @@ const GuidePage: NextPageWithLayout = () => {
             </AccordionButton>
           </h2>
           <AccordionPanel pb={4} color="TextSecondary">
-            Type <Badge colorScheme="purple">/</Badge> in your Discord chat to see all commands. For
+            Type <Badge colorScheme="brand">/</Badge> in your Discord chat to see all commands. For
             example, type <Badge colorScheme="brand">/help</Badge> to view the command list.
           </AccordionPanel>
         </AccordionItem>

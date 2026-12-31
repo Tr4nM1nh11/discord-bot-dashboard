@@ -13,9 +13,9 @@ export function LoginButton({ children, ...props }: ButtonProps) {
       href={`/api/auth/login?locale=${locale ?? 'en'}`}
       leftIcon={<Icon as={BsDiscord} />}
       rounded="full"
-      bg="#5865F2"
+      bg="brand.400"
       color="white"
-      _hover={{ bg: '#4752C4' }}
+      _hover={{ bg: 'brand.500' }}
       {...props}
     >
       {children ?? t.login_bn}

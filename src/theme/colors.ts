@@ -57,21 +57,29 @@ export const colors = {
     100: '#FDFBFC',
   },
 };
-
 export const light = {
   globalBg: 'secondaryGray.300',
   brand: 'brand.500',
   textColorPrimary: 'secondaryGray.900',
   textColorSecondary: 'gray.600',
   cardBg: 'white',
-  shadow: '14px 17px 40px 4px rgba(145, 65, 112, 0.14)',
+  shadow: '14px 17px 40px 4px rgba(112, 144, 176, 0.18)',
 };
 
 export const dark = {
   globalBg: 'navy.900',
   brand: 'brand.400',
   textColorPrimary: 'white',
-  textColorSecondary: 'gray.400',
+  textColorSecondary: 'gray.300',
   cardBg: 'navy.800',
-  shadow: '14px 17px 40px 4px rgba(10, 4, 8, 0.25)',
+  shadow: '14px 17px 40px 4px rgba(2, 4, 6, 0.06)',
+};
+
+/** Màu bán trong suốt (nền mờ). Đổi tông thì sửa ở đây cùng với `brand` và `navy`. */
+export const glass = {
+  cardLight: 'rgba(255, 255, 255, 0.82)',
+  cardDark: 'rgba(17, 35, 61, 0.78)',
+  navDark: 'rgba(17, 35, 61, 0.88)',
+  overlayLight: 'rgba(244, 247, 254, 0.78)',
+  overlayDark: 'rgba(8, 18, 36, 0.66)',
 };

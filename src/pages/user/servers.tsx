@@ -67,7 +67,7 @@ function GuestServers() {
               <Text fontWeight="bold" fontSize="lg">
                 Demo Server
               </Text>
-              <Badge colorScheme="purple">Sample data</Badge>
+              <Badge colorScheme="brand">Sample data</Badge>
             </Box>
           </CardBody>
         </Card>
@@ -192,7 +192,7 @@ export function GuildSelect() {
                     </Badge>
                   )}
                   <Badge
-                    colorScheme="purple"
+                    colorScheme="brand"
                     fontSize="xs"
                     display="flex"
                     alignItems="center"
