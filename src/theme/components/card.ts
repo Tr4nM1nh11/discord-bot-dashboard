@@ -3,7 +3,7 @@ import { createMultiStyleConfigHelpers } from '@chakra-ui/styled-system';
 import { light, dark } from '@/theme/colors';
 
 const { definePartsStyle, defineMultiStyleConfig } = createMultiStyleConfigHelpers(
-  cardAnatomy.keys
+  cardAnatomy.keys,
 );
 
 export const cardStyles = defineMultiStyleConfig({
@@ -43,10 +43,13 @@ export const cardStyles = defineMultiStyleConfig({
         borderColor: 'transparent',
         transition: 'all 0.2s ease',
         _light: {
+          '--custom-card-bg': 'rgba(255, 255, 255, 0.82)',
+          borderColor: 'whiteAlpha.800',
+          backdropFilter: 'blur(12px)',
           boxShadow: '14px 17px 30px 4px rgb(112 144 176 / 10%)',
         },
         _dark: {
-          '--custom-card-bg': 'rgba(255, 255, 255, 0.04)',
+          '--custom-card-bg': 'rgba(25, 27, 52, 0.72)',
           borderColor: 'whiteAlpha.100',
           backdropFilter: 'blur(12px)',
         },

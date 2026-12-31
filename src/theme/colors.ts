@@ -62,7 +62,7 @@ export const light = {
   globalBg: 'secondaryGray.300',
   brand: 'brand.500',
   textColorPrimary: 'secondaryGray.900',
-  textColorSecondary: 'gray.500',
+  textColorSecondary: 'gray.600',
   cardBg: 'white',
   shadow: '14px 17px 40px 4px rgba(112, 144, 176, 0.18)',
 };

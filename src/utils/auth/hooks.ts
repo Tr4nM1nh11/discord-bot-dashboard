@@ -8,9 +8,13 @@ import Router from 'next/router';
  * Get discord oauth2 access token if logged in, otherwise return null
  */
 async function auth() {
-  return await callReturn<AccessToken>('/api/auth', {
+  return await callReturn<AccessToken | null>('/api/auth', {
     request: {
       method: 'GET',
+    },
+    // Chưa đăng nhập là trạng thái bình thường, không phải lỗi
+    allowed: {
+      401: () => null,
     },
   });
 }
@@ -22,8 +26,10 @@ export async function logout() {
     },
   });
 
+  // Xoá dữ liệu của user vừa đăng xuất khỏi cache
+  client.removeQueries({ predicate: (query) => query.queryKey[0] !== Keys.login[0] });
   await client.invalidateQueries(Keys.login);
-  await Router.push('/auth/signin');
+  await Router.push('/user/home');
 }
 
 type SessionResult =
@@ -37,9 +43,10 @@ type SessionResult =
     };
 
 export function useSession(): SessionResult {
-  const { isError, isLoading, data } = useQuery(Keys.login, () => auth());
+  // retryOnMount: false để lỗi không làm trạng thái quay lại "loading" mỗi khi component mount
+  const { isError, isLoading, data } = useQuery(Keys.login, () => auth(), { retryOnMount: false });
 
-  if (isError)
+  if (isError || data === null)
     return {
       status: 'unauthenticated',
       session: null,
@@ -53,7 +60,7 @@ export function useSession(): SessionResult {
 
   return {
     status: 'authenticated',
-    session: data,
+    session: data as AccessToken,
   };
 }
 

@@ -5,6 +5,8 @@ import { IoOpen, IoOptions } from 'react-icons/io5';
 import { useEnableFeatureMutation } from '@/api/hooks';
 import { guild as view } from '@/config/translations/guild';
 import Router from 'next/router';
+import { usePageStore } from '@/stores';
+import { useSession } from '@/utils/auth/hooks';
 
 export function FeatureItem({
   guild,
@@ -17,6 +19,13 @@ export function FeatureItem({
 }) {
   const t = view.useTranslations();
   const mutation = useEnableFeatureMutation();
+  const { status } = useSession();
+  const promptLogin = usePageStore((s) => s.setLoginPromptOpen);
+
+  const requireLogin = (action: () => void) => () => {
+    if (status !== 'authenticated') return promptLogin(true);
+    action();
+  };
 
   return (
     <Card variant="primary">
@@ -52,12 +61,14 @@ export function FeatureItem({
                 variant: 'action',
                 rounded: '2xl',
                 leftIcon: <IoOptions />,
-                onClick: () => Router.push(`/guilds/${guild}/features/${feature.id}`),
+                onClick: requireLogin(() => Router.push(`/guilds/${guild}/features/${feature.id}`)),
                 children: t.bn['config feature'],
               }
             : {
                 leftIcon: <IoOpen />,
-                onClick: () => mutation.mutate({ enabled: true, guild, feature: feature.id }),
+                onClick: requireLogin(() =>
+                  mutation.mutate({ enabled: true, guild, feature: feature.id }),
+                ),
                 children: t.bn['enable feature'],
               })}
         />

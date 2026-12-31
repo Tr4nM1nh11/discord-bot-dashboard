@@ -5,10 +5,20 @@ import { ReactNode } from 'react';
 import { SelectField } from '../forms/SelectField';
 import { languages, names, useLang } from '@/config/translations/provider';
 import { common } from '@/config/translations/common';
+import { AppBackground } from './AppBackground';
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
-    <Box w="full" h="full" overflow="auto" py={40} px={{ base: 5, lg: 10 }}>
+    <Box
+      w="full"
+      h="full"
+      overflow="auto"
+      py={40}
+      px={{ base: 5, lg: 10 }}
+      pos="relative"
+      isolation="isolate"
+    >
+      <AppBackground />
       {children}
       <HStack
         pos="fixed"

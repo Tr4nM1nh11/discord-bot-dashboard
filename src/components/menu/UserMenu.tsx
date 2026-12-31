@@ -10,9 +10,10 @@ import {
   Text,
 } from '@chakra-ui/react';
 import Link from 'next/link';
-import { BsDiscord } from 'react-icons/bs';
 import { avatarUrl } from '@/api/discord';
 import { useSelfUserQuery } from '@/api/hooks';
+import { LoginButton } from '@/components/auth/LoginButton';
+import { auth } from '@/config/translations/auth';
 import { common } from '@/config/translations/common';
 import { useLogoutMutation, useSession } from '@/utils/auth/hooks';
 
@@ -36,19 +37,18 @@ export function UserMenu(_props: {
   const { data: user, isError } = useSelfUserQuery();
   const logout = useLogoutMutation();
   const t = common.useTranslations();
+  const tAuth = auth.useTranslations();
 
   if (status === 'unauthenticated' || isError) {
     return (
-      <Button
-        as={Link}
-        href="/auth/signin"
-        variant="ghost"
-        rounded="full"
-        size="sm"
-        leftIcon={<BsDiscord />}
-      >
-        Login
-      </Button>
+      <LoginButton size="sm" flexShrink={0}>
+        <Text as="span" display={{ base: 'none', sm: 'inline' }}>
+          {tAuth.login_bn}
+        </Text>
+        <Text as="span" display={{ base: 'inline', sm: 'none' }}>
+          {tAuth.login}
+        </Text>
+      </LoginButton>
     );
   }
 

@@ -4,6 +4,8 @@ import { persist } from 'zustand/middleware';
 export type PageStore = {
   sidebarIsOpen: boolean;
   setSidebarIsOpen: (v: boolean) => void;
+  loginPromptOpen: boolean;
+  setLoginPromptOpen: (v: boolean) => void;
 };
 
 export type PersistStore = {
@@ -14,6 +16,8 @@ export type PersistStore = {
 export const usePageStore = create<PageStore>((set) => ({
   sidebarIsOpen: false,
   setSidebarIsOpen: (v) => set({ sidebarIsOpen: v }),
+  loginPromptOpen: false,
+  setLoginPromptOpen: (v) => set({ loginPromptOpen: v }),
 }));
 
 /**
@@ -27,6 +31,6 @@ export const useSettingsStore = create(
     }),
     {
       name: 'settings',
-    }
-  )
+    },
+  ),
 );

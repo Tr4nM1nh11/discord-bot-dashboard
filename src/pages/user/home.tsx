@@ -8,7 +8,7 @@ import { FaPlus, FaServer } from 'react-icons/fa';
 import { BotStats, useBotStats } from '@/api/stats';
 import { CommandShowcase } from '@/components/home/CommandShowcase';
 import { HeroStats } from '@/components/home/HeroStats';
-import AppLayout from '@/components/layout/app';
+import { SiteShell } from '@/components/layout/app';
 
 type Props = { popups: string[] };
 
@@ -102,7 +102,7 @@ function HomePage({ popups }: Props) {
   );
 }
 
-HomePage.getLayout = (c: ReactNode) => <AppLayout>{c}</AppLayout>;
+HomePage.getLayout = (c: ReactNode) => <SiteShell>{c}</SiteShell>;
 export default HomePage;
 
 // Chạy lúc build: lấy tất cả ảnh trong public/popups

@@ -1,16 +1,21 @@
 import { Box, Flex } from '@chakra-ui/react';
 import { ReactNode } from 'react';
 import { useSelfUserQuery } from '@/api/hooks';
+import { LoginModal } from '@/components/auth/LoginModal';
+import { LoginRequired } from '@/components/auth/LoginRequired';
 import { LoadingPanel } from '@/components/panel/LoadingPanel';
 import { QueryStatus } from '@/components/panel/QueryPanel';
+import { useSession } from '@/utils/auth/hooks';
+import { AppBackground } from './AppBackground';
 import { TopNavbar } from './TopNavbar';
 
 /**
- * Khung chung: navbar nổi + nội dung. Dùng trực tiếp cho trang công khai.
+ * Khung chung: nền mờ + navbar nổi + nội dung. Dùng trực tiếp cho trang công khai.
  */
 export function SiteShell({ children }: { children: ReactNode }) {
   return (
-    <Flex direction="column" minH="100%" bg="MainBackground">
+    <Flex direction="column" minH="100%" pos="relative" isolation="isolate">
+      <AppBackground />
       <TopNavbar />
       <Flex
         as="main"
@@ -24,24 +29,46 @@ export function SiteShell({ children }: { children: ReactNode }) {
       >
         {children}
       </Flex>
+      <LoginModal />
     </Flex>
   );
 }
 
-/**
- * Khung cho trang cần đăng nhập: chỉ render nội dung khi đã tải xong user.
- */
-export default function AppLayout({
-  children,
-  subnav,
-}: {
+type Props = {
   children: ReactNode;
   subnav?: ReactNode;
-}) {
-  const query = useSelfUserQuery();
+  /** true: trang tự xử lý trạng thái chưa đăng nhập (preview) */
+  allowGuest?: boolean;
+};
+
+/**
+ * Khung cho trang dashboard: nội dung riêng tư chỉ render khi đã đăng nhập và tải xong user.
+ */
+export default function AppLayout({ children, subnav, allowGuest }: Props) {
+  const { status } = useSession();
 
   return (
     <SiteShell>
+      {status === 'loading' ? (
+        <LoadingPanel minH="50vh" />
+      ) : status === 'unauthenticated' ? (
+        allowGuest ? (
+          <Box flex={1}>{children}</Box>
+        ) : (
+          <LoginRequired />
+        )
+      ) : (
+        <UserContent subnav={subnav}>{children}</UserContent>
+      )}
+    </SiteShell>
+  );
+}
+
+function UserContent({ children, subnav }: { children: ReactNode; subnav?: ReactNode }) {
+  const query = useSelfUserQuery();
+
+  return (
+    <>
       {subnav}
       <QueryStatus
         query={query}
@@ -50,6 +77,6 @@ export default function AppLayout({
       >
         <Box flex={1}>{children}</Box>
       </QueryStatus>
-    </SiteShell>
+    </>
   );
 }

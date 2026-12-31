@@ -54,7 +54,7 @@ export const getServerSideProps: GetServerSideProps<{}> = async ({ req }) => {
     return {
       redirect: {
         destination: '/user/home',
-        permanent: true,
+        permanent: false,
       },
       props: {},
     };

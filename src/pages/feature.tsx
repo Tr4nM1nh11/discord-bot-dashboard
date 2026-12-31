@@ -1,5 +1,6 @@
-import { Card, CardBody, Heading, Icon, SimpleGrid, Stack, Text } from '@chakra-ui/react';
-import { FaChartLine, FaMusic, FaShieldAlt } from 'react-icons/fa';
+import { Button, Card, CardBody, Heading, Icon, SimpleGrid, Stack, Text } from '@chakra-ui/react';
+import Link from 'next/link';
+import { FaServer, FaMusic, FaShieldAlt } from 'react-icons/fa';
 import { InfoPage } from '@/components/InfoPage';
 import { SiteShell } from '@/components/layout/app';
 import { NextPageWithLayout } from '@/pages/_app';
@@ -16,15 +17,18 @@ const features = [
     text: 'Play seamless music from multiple platforms with custom playlists and audio controls.',
   },
   {
-    icon: FaChartLine,
-    title: 'Server Analytics',
-    text: 'Track member activity, message stats, and server growth in real time.',
+    icon: FaServer,
+    title: 'Server Overview',
+    text: 'See members, channels, roles, emojis, boosts and security settings at a glance.',
   },
 ];
 
 const FeaturePage: NextPageWithLayout = () => {
   return (
     <InfoPage title="Features" description="What BotM1 can do for your community.">
+      <Button as={Link} href="/preview" variant="action" rounded="full" px={6}>
+        View dashboard demo
+      </Button>
       <SimpleGrid columns={{ base: 1, md: 3 }} gap={5} w="full">
         {features.map((f) => (
           <Card key={f.title} variant="primary" p={5}>
