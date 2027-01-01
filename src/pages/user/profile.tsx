@@ -8,7 +8,6 @@ import {
   FormControl,
   FormLabel,
   Image,
-  useColorMode,
   Box,
 } from '@chakra-ui/react';
 import { avatarUrl, bannerUrl } from '@/api/discord';
@@ -32,7 +31,6 @@ const ProfilePage: NextPageWithLayout = () => {
   const logout = useLogoutMutation();
   const t = profile.useTranslations();
 
-  const { colorMode, setColorMode } = useColorMode();
   const { lang, setLang } = useLang();
   const [devMode, setDevMode] = useSettingsStore((s) => [s.devMode, s.setDevMode]);
 
@@ -72,13 +70,6 @@ const ProfilePage: NextPageWithLayout = () => {
           {t.settings}
         </CardHeader>
         <CardBody as={Flex} direction="column" gap={6} mt={3}>
-          <SwitchField
-            id="dark-mode"
-            label={t['dark mode']}
-            desc={t['dark mode description']}
-            isChecked={colorMode === 'dark'}
-            onChange={(e) => setColorMode(e.target.checked ? 'dark' : 'light')}
-          />
           <SwitchField
             id="developer-mode"
             label={t['dev mode']}

@@ -19,11 +19,18 @@ type AppPropsWithLayout = AppProps & {
   Component: NextPageWithLayout;
 };
 
+/** Web chỉ có dark mode: luôn trả về 'dark', bỏ qua lựa chọn đã lưu trước đây */
+const darkOnly = {
+  type: 'localStorage' as const,
+  get: () => 'dark' as const,
+  set: () => {},
+};
+
 export default function App({ Component, pageProps }: AppPropsWithLayout) {
   const getLayout = Component.getLayout ?? ((c) => c);
 
   return (
-    <ChakraProvider theme={theme}>
+    <ChakraProvider theme={theme} colorModeManager={darkOnly}>
       <QueryClientProvider client={client}>
         <Head>
           <title>BotM1</title>

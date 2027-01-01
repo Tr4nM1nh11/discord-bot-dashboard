@@ -10,12 +10,10 @@ import {
   MenuItem,
   MenuList,
   Text,
-  useColorMode,
 } from '@chakra-ui/react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { FaCrown, FaPlus } from 'react-icons/fa';
-import { IoMdMoon, IoMdSunny } from 'react-icons/io';
 import { IoMenuOutline } from 'react-icons/io5';
 import { UserMenu } from '@/components/menu/UserMenu';
 import { config } from '@/config/common';
@@ -30,7 +28,6 @@ const links = [
 
 export function TopNavbar() {
   const { pathname } = useRouter();
-  const { toggleColorMode } = useColorMode();
 
   const isActive = (href: string) =>
     href === '/user/servers'
@@ -109,20 +106,6 @@ export function TopNavbar() {
           >
             Invite bot
           </Button>
-          <IconButton
-            aria-label="Toggle color mode"
-            variant="ghost"
-            rounded="full"
-            size="sm"
-            onClick={toggleColorMode}
-            icon={
-              // Render cả 2 icon và ẩn bằng CSS để tránh lỗi hydration
-              <Box as="span" display="inline-flex">
-                <Icon as={IoMdMoon} _dark={{ display: 'none' }} />
-                <Icon as={IoMdSunny} display="none" _dark={{ display: 'block' }} />
-              </Box>
-            }
-          />
           <UserMenu />
           <Box display={{ base: 'block', lg: 'none' }}>
             <Menu placement="bottom-end">
