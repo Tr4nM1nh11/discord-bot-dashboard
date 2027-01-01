@@ -11,7 +11,7 @@ export const colors = {
     900: '#420520',
   },
   brandAlpha: {
-    500: '#FF4F9A9C',
+    500: '#16c8e3',
     100: '#FF4F9A29',
   },
   secondaryGray: {
