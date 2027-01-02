@@ -29,10 +29,10 @@ const links = [
 export function TopNavbar() {
   const { pathname } = useRouter();
 
-  const isActive = (href: string) =>
-    href === '/user/servers'
-      ? pathname === href || pathname.startsWith('/guilds')
-      : pathname === href;
+  const isActive = (href: string) => {
+    if (href === '/user/servers') return pathname === href || pathname.startsWith('/guilds');
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
 
   return (
     <Box as="header" pos="sticky" top={0} zIndex="sticky" px={{ base: 3, md: 6 }} pt={3}>
