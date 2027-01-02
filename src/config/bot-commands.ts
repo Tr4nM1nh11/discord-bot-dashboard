@@ -31,6 +31,7 @@ export type BotCategory = {
   howItWorks: string[];
   /** ảnh trong public/popups */
   images: string[];
+  imageColumns?: string[][];
   commands: BotCommand[];
 };
 
@@ -110,6 +111,7 @@ export const categories: BotCategory[] = [
       'These games use coins only, which are part of the bot and not real money.',
     ],
     images: img(5, 6, 7, 16),
+    imageColumns: [img(5, 6, 16), img(7)],
     commands: [
       { name: 'baucua', description: 'Open a multiplayer Bau Cua table.' },
       {
@@ -146,17 +148,6 @@ export const categories: BotCategory[] = [
         description: 'Fish encyclopedia: prices, drop rates, weight tiers and 7-day sales.',
         aliases: ['findex'],
       },
-      {
-        name: 'tokenprices',
-        description: 'Show the current token price range of every fish.',
-        requires: 'Administrator',
-      },
-      {
-        name: 'tokenroll',
-        description: 'Force a market price update (testing).',
-        requires: 'Administrator',
-      },
-      { name: 'tokenaudit', description: 'Audit the token supply.', requires: 'Administrator' },
     ],
   },
   {
@@ -203,7 +194,7 @@ export const categories: BotCategory[] = [
       'Each command needs the matching Discord permission.',
       'Kick and ban refuse targets whose role is equal to or higher than yours.',
     ],
-    images: [],
+    images: img(19, 20),
     commands: [
       {
         name: 'mute',
@@ -238,6 +229,7 @@ export const categories: BotCategory[] = [
     summary: 'Memes, random answers, a calculator and other handy tools.',
     howItWorks: ['A random meme, gif or video costs 100 coins.'],
     images: img(1, 17, 8),
+    imageColumns: [img(1, 8), img(17)],
     commands: [
       {
         name: 'help',
