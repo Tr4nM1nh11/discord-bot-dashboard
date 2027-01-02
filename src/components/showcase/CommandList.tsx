@@ -125,7 +125,7 @@ function CommandRow({
   category?: string;
   divider: boolean;
 }) {
-  const { onCopy, hasCopied } = useClipboard(`${PREFIX}${command.name}`);
+  const { onCopy, hasCopied } = useClipboard(`/${command.name}`);
 
   return (
     <Flex
@@ -154,7 +154,7 @@ function CommandRow({
         )}
       </Box>
       <IconButton
-        aria-label={`Copy ${PREFIX}${command.name}`}
+        aria-label={`Copy /${command.name}`}
         size="sm"
         rounded="full"
         variant="ghost"
